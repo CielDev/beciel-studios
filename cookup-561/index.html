@@ -21,13 +21,17 @@
 </head>
 
 <body class="home">
+  <script>
+    // from the menu you fall in, so it starts black
+    try { if (sessionStorage.getItem('beciel')) document.body.classList.add('falling') } catch { }
+  </script>
 
   <canvas id="tv"></canvas>
   <h1 class="sr">BECIEL</h1>
   <button id="play" type="button">loading</button>
 
   <div id="hud">
-    <img src="img/logo.png" alt="">
+    <a id="menu"><img src="img/logo.png" alt=""></a>
     <span id="clock">0:00</span>
     <button id="full" type="button" aria-label="fullscreen" title="fullscreen (f)">
       <svg viewBox="0 0 14 14" width="14" height="14"><path d="M1 5V2.5Q1 1 2.5 1H5M9 1h2.5Q13 1 13 2.5V5M13 9v2.5Q13 13 11.5 13H9M5 13H2.5Q1 13 1 11.5V9"/></svg>

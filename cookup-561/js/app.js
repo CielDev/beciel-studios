@@ -408,6 +408,11 @@ function full() {
   else document.documentElement.requestFullscreen().catch(console.error);
 }
 
+if (document.body.classList.contains('falling')) {
+  $('menu').href = '../';
+  $('menu').ariaLabel = 'back to the menu';
+}
+
 let still = 0;
 function awake() {
   clearTimeout(still);

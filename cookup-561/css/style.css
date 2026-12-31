@@ -80,6 +80,14 @@ body {
   transition: opacity 1.2s 1.6s;
 }
 
+/* only a link if you came from the menu */
+#menu[href] img {
+  pointer-events: auto;
+  transition: opacity .3s;
+}
+
+#menu[href]:is(:hover, :focus-visible) img { opacity: 1; }
+
 .home #hud {
   opacity: 0;
   visibility: hidden;
@@ -133,6 +141,17 @@ body {
 }
 
 .off #tv { cursor: none; }
+
+.falling::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+  animation: land 1s .15s both;
+}
+
+@keyframes land { to { opacity: 0; } }
 
 #clock, #full, #bar { transition: opacity .5s; }
 
