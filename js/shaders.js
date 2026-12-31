@@ -322,6 +322,8 @@ void main() {
   }
   vec3 seen = room(r, rough);
   col += metal > .5 ? seen * c * 1.35 * (.45 + .55 * dark) : seen * shine * (.10 + .9 * fres) * dark;
+  // pink on a pink box, it needs a push
+  if (uFlat > .5 && w == 7) col = mix(vec3(dot(col, vec3(.33))), col, .6) * 1.7 + vec3(.07, .04, .047) * vDark;
   o = vec4(col + glow, 1.);
 }`;
 

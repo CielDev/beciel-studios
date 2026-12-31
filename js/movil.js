@@ -55,7 +55,7 @@ export function bell() {
 
 // what goes in the little boxes, more or less 1 tall
 
-function mini() {
+export function mini() {
   const m = slab(blank(), .235, .50, 3.2, [[.05, -.075], [.012, -.05], [0, 0], [.012, .05], [.05, .075]], 28);
   // black glass, so you can tell its a phone when its this small
   const face = slab(blank(), .165, .170, 5, [[0, .06], [.0, .092], [.012, .098]], 20);

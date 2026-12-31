@@ -14,7 +14,7 @@ let gl, pr, it, tex, big = {}, dead = false;
 let mode = 'off', since = 0, sel = 0, on = -1, bad = false, chosen = null;
 let mouse = [0, 0], lean = [0, 0], seen = false, keys = false;
 let thumb = [-.03, -.27, .39], want = null, buzz = 0, pulse = 0, last = 0, clock = 0, left = 0;
-let G = place(), eye = [0, 0, 6.2], zoom = 3.8, win = 1.7;
+let cursor = null, G = place(), eye = [0, 0, 6.2], zoom = 3.8, win = 1.7;
 const out = Array(9).fill(0), shake = Array(9).fill(0), down = KEYS.map(() => 0);
 
 songs.forEach(s => {
@@ -32,7 +32,7 @@ function build() {
     cosas: program(gl, shaders.cosas(creases()), shaders.vert), copia: program(gl, shaders.copia),
   };
   it = { mano: mesh(gl, flesh), una: mesh(gl, nail()), anillo: mesh(gl, ring()) };
-  for (const k of ['body', 'seam', 'glass', 'lcd', 'antenna', 'speaker', 'bell', 'moviles', 'candado', 'gota', 'bolita', 'eslabon', 'puerta', 'marco']) it[k] = mesh(gl, cosas[k]());
+  for (const k of ['body', 'seam', 'glass', 'lcd', 'antenna', 'speaker', 'bell', 'mini', 'moviles', 'candado', 'gota', 'bolita', 'eslabon', 'puerta', 'marco']) it[k] = mesh(gl, cosas[k]());
   it.half = [-1, 1].map(s => mesh(gl, cosas.half(s)));
   it.keys = KEYS.map(([, , w, h]) => mesh(gl, cosas.key(w, h)));
   it.rims = KEYS.map(([, , w, h]) => mesh(gl, cosas.rim(w, h)));
@@ -99,6 +99,9 @@ const spot = (k, z = LCD.z) => {
   return [LCD.x + x * LCD.w, LCD.y + y * LCD.h, z];
 };
 
+// the real one is a mess of chrome at 40 pixels, so the box gets its own: [mesh, material, x, z, lean, how rough]
+const SMALL = { moviles: [['mini', 4, 0, -.09, -.80, .12], ['mini', 7, 0, .09, .80, .12]] };
+
 function panel(base) {
   again(gl, tex.lcd, lcd);
   gl.disable(gl.DEPTH_TEST);
@@ -109,10 +112,11 @@ function panel(base) {
   const a = W / CELL / 2, b = H / CELL / 2;
   set(gl, pr.cosas, { ...base, uPhone: matrix, uEye: [0, 0, 9], uFlat: 1, uGlow: 0, uKeys: 0, uSee: new Float32Array([1 / a, 0, 0, 0, 0, 1 / b, 0, 0, 0, 0, -.1, 0, 0, 0, 0, 1]) });
   for (let k = 0; k < 9; k++) {
-    const [x, y] = middle(k), s = songs[k], grow = (k === sel ? .80 : .72) * (s ? max(0, 1 - out[k] * 3) : 1);
+    const [x, y] = middle(k), s = songs[k], grow = (k === sel ? .84 : .76) * (s ? max(0, 1 - out[k] * 3) : 1);
     if (grow < .02) continue;
     const j = shake[k] * sin(clock * 70) * .09;
-    put(it[s ? s.icon : 'candado'], place(x * a + j, y * b, 0, sin(clock * .9 + k) * .10, s ? sin(clock * .8) * .7 : sin(clock * .6 + k * 1.7) * .35, j * 1.5, grow), 4, [k, s ? 0 : .22, 0, 0]);
+    const m = place(x * a + j, y * b, 0, sin(clock * .9 + k) * .10, sin(clock * .6 + k * 1.7) * (s ? .22 : .35), j * 1.5, grow);
+    for (const [mesh, what, dx, dz, tilt, rough] of s ? SMALL[s.icon] || [[s.icon, 4, 0, 0, 0, 0]] : [['candado', 4, 0, 0, 0, .22]]) put(it[mesh], mul(m, place(dx, 0, dz, 0, 0, tilt)), what, [k, rough, 0, 0]);
   }
 }
 
@@ -263,8 +267,9 @@ function under([x, y]) {
   return k < 0 ? {} : { key: k };
 }
 
-addEventListener('pointermove', e => {
+function hover(e) {
   if (e.pointerType === 'touch' || !gl) return;
+  cursor = e;
   const u = under(ray(e));
   seen = true;
   tv.style.cursor = mode === 'off' || u.cell >= 0 || u.key >= 0 ? 'pointer' : '';
@@ -273,7 +278,10 @@ addEventListener('pointermove', e => {
     keys = false;
     pick(u.cell);
   } else if (!keys) pick(-1);
-});
+}
+addEventListener('pointermove', hover);
+// a page that opens under a still cursor only gets this one
+addEventListener('pointerover', hover);
 
 addEventListener('pointerdown', e => {
   if (e.button || !gl) return;
@@ -335,6 +343,7 @@ function frame(ms) {
   if (mode === 'on' && since > 1.75) {
     mode = 'menu';
     since = 0;
+    if (cursor) hover(cursor);
   }
 
   pulse += (son.beat() - pulse) * soft(18);
@@ -420,4 +429,5 @@ addEventListener('pageshow', e => {
   chosen = null;
   dead = false;
   on = -1;
+  cursor = null;
 });
