@@ -1,0 +1,12 @@
+{
+  "short_name": "BECIEL",
+  "name": "BECIEL",
+  "icons": [{
+    "src": "icon.png",
+    "type": "image/png",
+    "sizes": "192x192"
+  }],
+  "start_url": "./",
+  "background_color": "#050607",
+  "theme_color": "#050607"
+}

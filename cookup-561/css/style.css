@@ -1,0 +1,175 @@
+@font-face {
+  font-family: Archivo;
+  src: url(archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bagel Fat One";
+  src: url(bagelfat.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Shrikhand";
+  src: url(shrikhand.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Zen Dots";
+  src: url(zendots.woff2) format("woff2");
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #050607;
+  color: #d9dcd6;
+  font: 900 11px/1 Archivo, "Arial Black", Arial, sans-serif;
+  font-stretch: 125%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#tv {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#play {
+  position: fixed;
+  left: 50%;
+  bottom: calc(7vh + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 14px 22px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-stretch: inherit;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  opacity: .8;
+  cursor: pointer;
+  transition: opacity .6s;
+}
+
+#play:hover { opacity: 1; }
+
+.playing #play {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#hud {
+  transition: opacity 1.2s 1.6s;
+}
+
+.home #hud {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#hud img {
+  position: fixed;
+  left: calc(14px + env(safe-area-inset-left));
+  top: calc(8px + env(safe-area-inset-top));
+  width: 104px;
+  opacity: .85;
+  pointer-events: none;
+}
+
+#clock {
+  position: fixed;
+  right: calc(50px + env(safe-area-inset-right));
+  bottom: calc(36px + env(safe-area-inset-bottom));
+  font: 14px/1 "Zen Dots", Arial, sans-serif;
+  filter: url(#melt);
+  opacity: .8;
+  pointer-events: none;
+}
+
+#full {
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  padding: 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  line-height: 0;
+  opacity: .8;
+  cursor: pointer;
+}
+
+#full:hover { opacity: 1; }
+
+#full path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* the tv is off, everything goes with it */
+.off #hud {
+  opacity: 0;
+  transition: none;
+}
+
+.off #tv { cursor: none; }
+
+#clock, #full, #bar { transition: opacity .5s; }
+
+.idle, .idle #tv { cursor: none; }
+
+.idle #clock,
+.idle #full,
+.idle #bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the line is 1px but the box is tall so you can actually hit it with a thumb */
+#bar {
+  position: fixed;
+  left: calc(24px + env(safe-area-inset-left));
+  right: calc(24px + env(safe-area-inset-right));
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  height: 26px;
+  cursor: pointer;
+  touch-action: none;
+  background: linear-gradient(#d9dcd640, #d9dcd640) center / 100% 1px no-repeat;
+}
+
+#bar i {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 100%;
+  height: 2px;
+  background: #e8e9e3;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+
+#play:focus-visible,
+#full:focus-visible,
+#bar:focus-visible {
+  outline: 1px solid #d9dcd688;
+}
